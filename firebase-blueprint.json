@@ -1,0 +1,74 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user registered in the matchmaking system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "openid": { "type": "string" },
+        "phone": { "type": "string" },
+        "nickname": { "type": "string" },
+        "avatar": { "type": "string" },
+        "wechatId": { "type": "string" },
+        "username": { "type": "string" },
+        "password": { "type": "string" },
+        "gender": { "type": "string", "enum": ["男", "女"] }
+      },
+      "required": ["id", "openid", "phone", "nickname", "avatar", "wechatId", "username", "password", "gender"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "A sporting match or event posted for recruiting players",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "organizerId": { "type": "string" },
+        "organizerNickname": { "type": "string" },
+        "organizerAvatar": { "type": "string" },
+        "title": { "type": "string" },
+        "sportType": { "type": "string" },
+        "startTime": { "type": "string" },
+        "locationName": { "type": "string" },
+        "locationLat": { "type": "number" },
+        "locationLng": { "type": "number" },
+        "minPlayers": { "type": "number" },
+        "maxPlayers": { "type": "number" },
+        "currentPlayers": { "type": "number" },
+        "status": { "type": "string" },
+        "rewardDesc": { "type": "string" },
+        "extraInfo": { "type": "string" },
+        "wechatId": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "organizerId", "title", "sportType", "startTime", "locationName", "locationLat", "locationLng", "minPlayers", "maxPlayers", "status", "createdAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "A user's registration/participation in a match",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "matchId": { "type": "string" },
+        "userId": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "cancelled"] },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "matchId", "userId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users": {
+      "schema": "User",
+      "description": "Collection of all registered users"
+    },
+    "matches": {
+      "schema": "Match",
+      "description": "Collection of all sports matchmaking games"
+    },
+    "registrations": {
+      "schema": "Registration",
+      "description": "Collection of all user registrations for matches"
+    }
+  }
+}

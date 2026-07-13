@@ -1,0 +1,8 @@
+{
+  "name": "体育比赛交友平台",
+  "description": "一款轻量级的比赛交友平台，支持赛事发布、大厅筛选、一键报名、个人日程管理以及注册与登录机制。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
